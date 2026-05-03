@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  backend:
+    image: champ889/cloudcompass-backend:latest
+    ports:
+      - "5001:5001"
+    environment:
+      - NODE_ENV=production
+
+  frontend:
+    image: champ889/cloudcompass-frontend:latest
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
